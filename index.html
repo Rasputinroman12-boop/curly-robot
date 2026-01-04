@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trilume AI — трёхязычный ассистент</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="logo">TL</div>
+          <div>
+            <h1>Trilume AI</h1>
+            <p>Русский · English · 日本語</p>
+          </div>
+        </div>
+        <section class="panel">
+          <h2>Профиль нейросети</h2>
+          <ul>
+            <li>Многошаговые ответы и резюме</li>
+            <li>Контекст последних 12 сообщений</li>
+            <li>Голосовые подсказки (концепт)</li>
+            <li>Переключение режимов: эксперт · учитель · творец</li>
+          </ul>
+        </section>
+        <section class="panel">
+          <h2>Инструменты</h2>
+          <div class="tool-grid">
+            <button class="chip" data-tool="summary">Сжать</button>
+            <button class="chip" data-tool="translate">Перевести</button>
+            <button class="chip" data-tool="idea">Идеи</button>
+            <button class="chip" data-tool="plan">План</button>
+            <button class="chip" data-tool="tone">Тон</button>
+            <button class="chip" data-tool="memory">Память</button>
+          </div>
+        </section>
+        <section class="panel">
+          <h2>Настройки</h2>
+          <label class="setting">
+            Режим
+            <select id="modeSelect">
+              <option value="expert">Эксперт</option>
+              <option value="teacher">Учитель</option>
+              <option value="creator">Творец</option>
+            </select>
+          </label>
+          <label class="setting">
+            Язык интерфейса
+            <select id="uiLang">
+              <option value="ru">Русский</option>
+              <option value="en">English</option>
+              <option value="ja">日本語</option>
+            </select>
+          </label>
+          <label class="setting">
+            Уровень детализации
+            <input id="detailRange" type="range" min="1" max="5" value="4" />
+          </label>
+        </section>
+      </aside>
+      <main class="main">
+        <header class="header">
+          <div>
+            <h2>Креативный ассистент</h2>
+            <p id="status">Готов помочь. Спрашивайте на русском, английском или японском.</p>
+          </div>
+          <div class="badges">
+            <span class="badge">Мультиязычность</span>
+            <span class="badge">Контекст</span>
+            <span class="badge">Кастомизация</span>
+          </div>
+        </header>
+        <section class="chat" id="chatLog"></section>
+        <footer class="composer">
+          <div class="quick-actions">
+            <button class="quick" data-quick="brief">Кратко</button>
+            <button class="quick" data-quick="deep">Подробно</button>
+            <button class="quick" data-quick="story">Сторителлинг</button>
+            <button class="quick" data-quick="compare">Сравнить</button>
+          </div>
+          <form id="chatForm">
+            <input
+              id="userInput"
+              type="text"
+              placeholder="Введите запрос..."
+              autocomplete="off"
+            />
+            <button type="submit">Отправить</button>
+          </form>
+        </footer>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
